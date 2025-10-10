@@ -26,7 +26,7 @@ public class Product {
     // MODIFIES: this
     // EFFECTS: sets the product amount to the given value
     public void updateAmount(int amount) {
-        // stub
+        this.amount = amount;
     }
 
 }
