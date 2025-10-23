@@ -4,7 +4,7 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 // Represents a Product with a name and quantity
-public class Product implements Writable{
+public class Product implements Writable {
     private String name;
     private int amount;
 
@@ -33,10 +33,11 @@ public class Product implements Writable{
     }
 
     @Override
-    // EFFECTS: returns this product as a JSON object
+    // EFFECTS: returns product as a JSON object
     public JSONObject toJson() {
-        return null;  // stub
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("amount", amount);
+        return json;
     }
-
-
 }
