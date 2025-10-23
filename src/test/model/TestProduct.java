@@ -2,9 +2,13 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 public class TestProduct {
     private Product testProduct;
 
@@ -31,6 +35,14 @@ public class TestProduct {
         assertEquals(10, testProduct.getProductAmount());
         testProduct.updateAmount(0);
         assertEquals(0, testProduct.getProductAmount());
+    }
+
+    @Test
+    void testToJson() {
+        Product product = new Product("coffee bags", 20);
+        JSONObject json = product.toJson();
+        assertEquals("coffee bags", json.getString("name"));
+        assertEquals(20, json.getInt("amount"));
     }
 
 }

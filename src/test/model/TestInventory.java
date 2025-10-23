@@ -7,6 +7,9 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 public class TestInventory {
     private Inventory testInventory;
 
@@ -162,5 +165,6 @@ public class TestInventory {
         testInventory.removeProduct("sugar bags");
         assertEquals(1, testInventory.totalProducts());
     }
+
 
 }

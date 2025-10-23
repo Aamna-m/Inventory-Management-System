@@ -1,10 +1,14 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import org.json.JSONObject;
+import org.json.JSONArray;
+import persistence.Writable;
 
 // Represents an inventory with a list of products, no two products have the same name
-public class Inventory {
+public class Inventory implements Writable {
     private List<Product> products;
 
     // EFFECTS: constructs an empty inventory with no products
@@ -73,6 +77,32 @@ public class Inventory {
             total += p.getProductAmount();
         }
         return total;
+    }
+
+    // EFFECTS: returns an unmodifiable list of all Products in inventory (code
+    // referenced from: getThingies() from Workroom Class)
+    public List<Product> getProducts() {
+        return Collections.unmodifiableList(this.products);
+    }
+
+    @Override
+    // EFFECTS: returns this inventory as a JSON object
+    // Referenced from the JsonSerialization Demo
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("products", productsToJson());
+        return json;
+    }
+
+    // EFFECTS: returns products in this inventory as a JSON array
+    // Referenced from the JsonSerialization Demo
+    private JSONArray productsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Product p : products) {
+            jsonArray.put(p.toJson());
+        }
+        return jsonArray;
     }
 
 }

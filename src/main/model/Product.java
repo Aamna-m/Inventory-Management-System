@@ -34,6 +34,7 @@ public class Product implements Writable {
 
     @Override
     // EFFECTS: returns product as a JSON object
+    // Referenced from the JsonSerialization Demo
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("name", name);
