@@ -15,3 +15,5 @@ The application will be particularly useful for small business owners, retail ma
 * As a user, I want to be able to manually update a product's quantity in case of restocking or inventory adjustments
 * As a user, I want to be able to remove a product entirely from my inventory
 * As a user, I want to be able to view summary statistics such as total number of products and total items in inventory
+* As a user, I want to be able to save my inventory to file (if I so choose)
+* As a user, I want to be able to load my inventory from file (if I so choose)
