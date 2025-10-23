@@ -1,7 +1,10 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents a Product with a name and quantity
-public class Product {
+public class Product implements Writable{
     private String name;
     private int amount;
 
@@ -28,5 +31,12 @@ public class Product {
     public void updateAmount(int amount) {
         this.amount = amount;
     }
+
+    @Override
+    // EFFECTS: returns this product as a JSON object
+    public JSONObject toJson() {
+        return null;  // stub
+    }
+
 
 }
