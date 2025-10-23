@@ -3,9 +3,13 @@ package ui;
 import model.Inventory;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 // Inventory Management Systms console. 
 // Note: most code here is referenced from Lab 4 (FlashCardReviewer class) and others from TellerApp
 
+
+@ExcludeFromJacocoGeneratedReport
 public class InventoryApp {
     private Inventory inventory;
     private Scanner scanner;
