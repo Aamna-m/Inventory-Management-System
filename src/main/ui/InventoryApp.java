@@ -1,19 +1,27 @@
 package ui;
 
 import model.Inventory;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // Inventory Management Systms console. 
 // Note: most code here is referenced from Lab 4 (FlashCardReviewer class) and others from TellerApp
-
+// the use of JSON is referenced from JsonSerialization Demo
 
 @ExcludeFromJacocoGeneratedReport
 public class InventoryApp {
     private Inventory inventory;
     private Scanner scanner;
     private boolean isProgramRunning;
+    private static final String JSON_STORE = "./data/inventory.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: creates instance of the InventoryApp console ui
     public InventoryApp() {
@@ -34,6 +42,8 @@ public class InventoryApp {
         this.inventory = new Inventory();
         this.scanner = new Scanner(System.in);
         this.isProgramRunning = true;
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
 
     // EFFECTS: displays and proceses inputs for the main menu
@@ -50,7 +60,9 @@ public class InventoryApp {
         System.out.println("v: View all products");
         System.out.println("u: Update product quantity");
         System.out.println("r: Remove a product");
-        System.out.println("s: View stats");
+        System.out.println("t: View total inventory stats");
+        System.out.println("s: Save data");
+        System.out.println("l: Load data");
         System.out.println("q: Exit the application");
         printDivider();
     }
@@ -71,8 +83,14 @@ public class InventoryApp {
             case "r":
                 removeProduct();
                 break;
-            case "s":
+            case "t":
                 viewStatistics();
+                break;
+            case "l":
+                loadInventory();
+                break;
+            case "s":
+                saveInventory();
                 break;
             case "q":
                 quitApplication();
@@ -146,6 +164,28 @@ public class InventoryApp {
         System.out.println("Total items in inventory: " + inventory.totalItems());
     }
 
+    //EFFECTS: save current data 
+    public void saveInventory() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(inventory);
+            jsonWriter.close();
+            System.out.println("Saved to" + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    //EFFECTS: loads Inventory from a file
+    public void loadInventory() {
+        try {
+            inventory = jsonReader.read();
+            System.out.println("Loaded " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
     // MODIFIES: this
     // EFFECTS: prints closing message and marks the program as not running
     public void quitApplication() {
@@ -158,4 +198,6 @@ public class InventoryApp {
     private void printDivider() {
         System.out.println("------------------------------------");
     }
+
+    
 }

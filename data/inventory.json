@@ -1,3 +1,10 @@
-{
-    "products": []
-}
+{"products": [
+    {
+        "amount": 5,
+        "name": "spoons"
+    },
+    {
+        "amount": 5,
+        "name": "forks"
+    }
+]}
