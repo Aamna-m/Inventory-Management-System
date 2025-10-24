@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 import org.json.*;
 
 
-// Represents a reader that reads workroom from JSON data stored in file
+// Represents a reader that reads Inventory from JSON data stored in file
 // Referenced from the JsonSerialization Demo
 public class JsonReader {
         private String source;
@@ -53,8 +53,8 @@ public class JsonReader {
     private void addProducts(Inventory inventory, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("products");
         for (Object json : jsonArray) {
-            JSONObject nexrProduct = (JSONObject) json;
-            addProduct(inventory, nexrProduct);
+            JSONObject nextProduct = (JSONObject) json;
+            addProduct(inventory, nextProduct);
         }
     }
 
