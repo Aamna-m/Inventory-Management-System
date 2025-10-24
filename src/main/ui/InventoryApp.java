@@ -70,33 +70,24 @@ public class InventoryApp {
     // EFFECTS: proceses the user's input in the main menu
     public void processCommands(String input) {
         printDivider();
-        switch (input) {
-            case "a":
-                addNewProduct();
-                break;
-            case "v":
-                viewAllProducts();
-                break;
-            case "u":
-                updateProductQuantity();
-                break;
-            case "r":
-                removeProduct();
-                break;
-            case "t":
-                viewStatistics();
-                break;
-            case "l":
-                loadInventory();
-                break;
-            case "s":
-                saveInventory();
-                break;
-            case "q":
-                quitApplication();
-                break;
-            default:
-                System.out.println("Invalid option inputed.");
+        if (input.equals("a")) {
+            addNewProduct();
+        } else if (input.equals("v")) {
+            viewAllProducts();
+        } else if (input.equals("u")) {
+            updateProductQuantity();
+        } else if (input.equals("r")) {
+            removeProduct();
+        } else if (input.equals("t")) {
+            viewStatistics();
+        } else if (input.equals("l")) {
+            loadInventory();
+        } else if (input.equals("s")) {
+            saveInventory();
+        } else if (input.equals("q")) {
+            quitApplication();
+        } else {
+            System.out.println("Invalid option inputed.");
         }
     }
 
@@ -138,7 +129,7 @@ public class InventoryApp {
         String name = this.scanner.nextLine();
 
         System.out.println("\nPlease enter the new quantity:");
-        
+
         int newAmount = this.scanner.nextInt();
         this.scanner.nextLine();
 
@@ -164,19 +155,19 @@ public class InventoryApp {
         System.out.println("Total items in inventory: " + inventory.totalItems());
     }
 
-    //EFFECTS: save current data 
+    // EFFECTS: save current data
     public void saveInventory() {
         try {
             jsonWriter.open();
             jsonWriter.write(inventory);
             jsonWriter.close();
-            System.out.println("Saved to" + JSON_STORE);
+            System.out.println("Saved to " + JSON_STORE);
         } catch (FileNotFoundException e) {
             System.out.println("Unable to write to file: " + JSON_STORE);
         }
     }
 
-    //EFFECTS: loads Inventory from a file
+    // EFFECTS: loads Inventory from a file
     public void loadInventory() {
         try {
             inventory = jsonReader.read();
@@ -199,5 +190,4 @@ public class InventoryApp {
         System.out.println("------------------------------------");
     }
 
-    
 }

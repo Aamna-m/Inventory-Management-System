@@ -11,7 +11,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 // Referenced from the JsonSerialization Demo
 public class JsonTest {
 
-    protected void checkProduct(String name, Integer amount, Product product) {
+    protected void checkProduct(String name, int amount, Product product) {
         assertEquals(name, product.getProductName());
         assertEquals(amount, product.getProductAmount());
     }
