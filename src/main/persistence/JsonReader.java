@@ -44,7 +44,7 @@ public class JsonReader {
     // EFFECTS: parses inventory from JSON object and returns it
     private Inventory parseInventory(JSONObject jsonObject) {
         Inventory inventory = new Inventory();
-        addProduct(inventory, jsonObject);
+        addProducts(inventory, jsonObject);
         return inventory;
     }
 

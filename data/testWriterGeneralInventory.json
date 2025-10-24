@@ -1,12 +1,10 @@
-{
-    "products": [
-        {
-            "name": "tea bags",
-            "amount": 10
-        },
-        {
-            "name": "flour bags",
-            "amount": 25
-        }
-    ]
-}
+{"products": [
+    {
+        "amount": 10,
+        "name": "tea bags"
+    },
+    {
+        "amount": 25,
+        "name": "flour bags"
+    }
+]}

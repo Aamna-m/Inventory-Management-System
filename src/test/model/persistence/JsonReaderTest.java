@@ -32,7 +32,7 @@ class JsonReaderTest extends JsonTest {
         JsonReader reader = new JsonReader("./data/testReaderEmptyInventory.json");
         try {
             Inventory inventory = reader.read();
-            assertEquals(0, inventory.totalItems());
+            assertEquals(0, inventory.totalProducts());
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
