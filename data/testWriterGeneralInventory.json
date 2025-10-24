@@ -1,0 +1,12 @@
+{
+    "products": [
+        {
+            "name": "tea bags",
+            "amount": 10
+        },
+        {
+            "name": "flour bags",
+            "amount": 25
+        }
+    ]
+}

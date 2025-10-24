@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 import java.io.IOException;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Inventory;
@@ -18,7 +18,7 @@ import persistence.JsonWriter;
 // This class is referenced from the JsonSerialization Demo
 
 @ExcludeFromJacocoGeneratedReport
-public class JsonWriterTest extends JsonTest {
+class JsonWriterTest extends JsonTest {
 
     @Test
     void testWriterInvalidFile() {
