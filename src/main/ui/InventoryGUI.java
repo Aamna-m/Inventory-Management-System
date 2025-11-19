@@ -8,7 +8,7 @@ import java.awt.*;
 
 // code referenced from example applications: AlaramSystem
 //                      youtube videos: https://www.youtube.com/watch?v=5o3fMLPY7qY 
-//                                     https://www.youtube.com/watch?v=Kmgo00avvEw
+//                                      https://www.youtube.com/watch?v=Kmgo00avvEw
 //                      websites: https://www.geeksforgeeks.org/java/java-swing-jlist-with-examples 
 //                                https://ggi.code.blog/java-swing-tutorial-how-to-create-a-gui-application-in-java
 @ExcludeFromJacocoGeneratedReport
@@ -22,11 +22,15 @@ public class InventoryGUI {
     private JButton saveButton;
     private JButton loadButton;
 
+    private DefaultListModel<String> productListModel;
+    private JList<String> productList;
+
     // EFFECTS: constructs and initializes the main window for the inventory GUI.
     //     creates the application frame, main panel, and bottom button panel.
     public InventoryGUI() {
         initFrame();
         initMainPanel();
+        initInventoryPanel();
         initButtonsPanel();
         frame.setVisible(true);
     }
@@ -53,6 +57,23 @@ public class InventoryGUI {
         JLabel title = new JLabel("Inventory Manager", SwingConstants.CENTER);
         title.setFont(new Font("SansSerif", Font.BOLD, 22));
         mainPanel.add(title, BorderLayout.NORTH);
+    }
+
+    // EFFECTS: creates an empty JList using the DefaultListModel to display
+    //       all products in the inventory
+    private void initInventoryPanel() {
+        JPanel inventoryPanel = new JPanel(new BorderLayout());
+        JLabel header = new JLabel("Products");
+        header.setHorizontalAlignment(SwingConstants.LEFT);
+        inventoryPanel.add(header, BorderLayout.NORTH);
+        // create empty list 
+        productListModel = new DefaultListModel<>();
+        productList = new JList<>(productListModel);
+        productList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        inventoryPanel.add(productList, BorderLayout.CENTER);
+
+        // add this panel to the main panel and centre left
+        mainPanel.add(inventoryPanel, BorderLayout.WEST);
     }
 
     // EFFECTS: creates a the panel for the buttons that adds the
