@@ -1,9 +1,11 @@
 package ui;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
-
+import model.Inventory;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 
 // code referenced from example applications: AlaramSystem
@@ -25,9 +27,16 @@ public class InventoryGUI {
     private DefaultListModel<String> productListModel;
     private JList<String> productList;
 
+    private Inventory inventory;
+    private ButtonHandler buttonHandler;
+
     // EFFECTS: constructs and initializes the main window for the inventory GUI.
     //     creates the application frame, main panel, and bottom button panel.
     public InventoryGUI() {
+        inventory = new Inventory();
+        buttonHandler = new ButtonHandler();
+
+
         initFrame();
         initMainPanel();
         initInventoryPanel();
@@ -69,6 +78,7 @@ public class InventoryGUI {
         // create empty list 
         productListModel = new DefaultListModel<>();
         productList = new JList<>(productListModel);
+        // only allow one item to be pressed at a time
         productList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         inventoryPanel.add(productList, BorderLayout.CENTER);
 
@@ -97,6 +107,29 @@ public class InventoryGUI {
 
         // put buttons in the bottom panel of the main panel
         mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+        addButton.addActionListener(buttonHandler);
+    }
 
+        // EFFECTS: asks the user for a name and amount to creates a Product that gets added to the inventory
+    private void handleAddProduct() {
+        // create popups for the user to enter their value 
+        String name = JOptionPane.showInputDialog(frame, "Product name:");
+        String amount = JOptionPane.showInputDialog(frame, "Stock amount:");
+        int stock = Integer.parseInt(amount);
+        inventory.addProduct(name, stock);
+        productListModel.addElement(name + " : " + stock);
+    }
+        // code referenced from AlaramSystem KeyPadUI
+        // handles button clicks for the inventory GUI
+    private class ButtonHandler implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            
+            Object src = e.getSource(); // gets the button that was clicked
+
+            if (src == addButton) {
+                handleAddProduct();
+            }
+        }
     }
 }
