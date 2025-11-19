@@ -1,0 +1,81 @@
+package ui;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+import javax.swing.*;
+import java.awt.*;
+
+
+// code referenced from example applications: AlaramSystem
+//                      youtube videos: https://www.youtube.com/watch?v=5o3fMLPY7qY 
+//                                     https://www.youtube.com/watch?v=Kmgo00avvEw
+//                      websites: https://www.geeksforgeeks.org/java/java-swing-jlist-with-examples 
+//                                https://ggi.code.blog/java-swing-tutorial-how-to-create-a-gui-application-in-java
+@ExcludeFromJacocoGeneratedReport
+public class InventoryGUI {
+    private JFrame frame;
+    private JPanel mainPanel;
+
+    private JButton addButton;
+    private JButton viewButton;
+    private JButton removeButton;
+    private JButton saveButton;
+    private JButton loadButton;
+
+    // EFFECTS: constructs and initializes the main window for the inventory GUI.
+    //     creates the application frame, main panel, and bottom button panel.
+    public InventoryGUI() {
+        initFrame();
+        initMainPanel();
+        initButtonsPanel();
+        frame.setVisible(true);
+    }
+
+    // EFFECTS: creates the main frame and sets the
+    //      default close operation so that the application exits when the
+    //      window is closed
+    private void initFrame() {
+        frame = new JFrame("Inventory Manager");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // what happens when close button is pressed
+        frame.setSize(700, 400);
+        frame.setLocationRelativeTo(null); // centres window on screen
+    }
+
+
+    // EFFECTS: creates the main Panel
+    private void initMainPanel() {
+        mainPanel = new JPanel();
+        mainPanel.setLayout(new BorderLayout());
+        frame.setContentPane(mainPanel);
+
+        
+        // creates header for GUI + centres it
+        JLabel title = new JLabel("Inventory Manager", SwingConstants.CENTER);
+        title.setFont(new Font("SansSerif", Font.BOLD, 22));
+        mainPanel.add(title, BorderLayout.NORTH);
+    }
+
+    // EFFECTS: creates a the panel for the buttons that adds the
+    //          buttons to the panel from left to right at the bottom of the main panel
+    private void initButtonsPanel() {
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new GridLayout(1, 5, 10, 10));
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        addButton = new JButton("Add Product");
+        viewButton = new JButton("View Inventory");
+        removeButton = new JButton("Remove Product");
+        saveButton = new JButton("Save");
+        loadButton = new JButton("Load");
+
+        buttonPanel.add(addButton);
+        buttonPanel.add(viewButton);
+        buttonPanel.add(removeButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
+
+        // put buttons in the bottom panel of the main panel
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+    }
+}

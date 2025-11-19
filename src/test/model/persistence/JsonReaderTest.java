@@ -24,6 +24,7 @@ class JsonReaderTest extends JsonTest {
             Inventory inventory = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
+            // expected
         }
     }
 

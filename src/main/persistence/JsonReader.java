@@ -15,7 +15,7 @@ import org.json.*;
 // Represents a reader that reads Inventory from JSON data stored in file
 // Referenced from the JsonSerialization Demo
 public class JsonReader {
-        private String source;
+    private String source;
 
     // EFFECTS: constructs reader to read from source file
     public JsonReader(String source) {
