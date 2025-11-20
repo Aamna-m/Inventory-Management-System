@@ -39,6 +39,13 @@ public class TestInventory {
     }
 
     @Test
+    void testaddProductGivenProduct() {
+        Product p = new Product("coffee bags", 4);
+        testInventory.addProduct(p);
+        assertEquals(1, testInventory.totalProducts());
+    }
+
+    @Test
     void testTotalProductsMultiple() {
         assertEquals(0, testInventory.totalProducts());
         testInventory.addProduct("coffee bags", 4);

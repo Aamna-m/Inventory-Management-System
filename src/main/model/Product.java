@@ -41,4 +41,10 @@ public class Product implements Writable {
         json.put("amount", amount);
         return json;
     }
+
+    @Override
+    // EFFECTS: returns string representing a product 
+    public String toString() {
+        return name + " : " + amount;
+    }
 }

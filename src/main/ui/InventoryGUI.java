@@ -2,11 +2,12 @@ package ui;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Inventory;
+import model.Product;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 
 // code referenced from example applications: AlaramSystem
 //                      youtube videos: https://www.youtube.com/watch?v=5o3fMLPY7qY 
@@ -19,23 +20,21 @@ public class InventoryGUI {
     private JPanel mainPanel;
 
     private JButton addButton;
-    private JButton viewButton;
     private JButton removeButton;
     private JButton saveButton;
     private JButton loadButton;
 
-    private DefaultListModel<String> productListModel;
-    private JList<String> productList;
+    private DefaultListModel<Product> productListModel;
+    private JList<Product> productList;
 
     private Inventory inventory;
     private ButtonHandler buttonHandler;
 
     // EFFECTS: constructs and initializes the main window for the inventory GUI.
-    //     creates the application frame, main panel, and bottom button panel.
+    // creates the application frame, main panel, and bottom button panel.
     public InventoryGUI() {
         inventory = new Inventory();
         buttonHandler = new ButtonHandler();
-
 
         initFrame();
         initMainPanel();
@@ -45,8 +44,8 @@ public class InventoryGUI {
     }
 
     // EFFECTS: creates the main frame and sets the
-    //      default close operation so that the application exits when the
-    //      window is closed
+    // default close operation so that the application exits when the
+    // window is closed
     private void initFrame() {
         frame = new JFrame("Inventory Manager");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // what happens when close button is pressed
@@ -54,14 +53,12 @@ public class InventoryGUI {
         frame.setLocationRelativeTo(null); // centres window on screen
     }
 
-
     // EFFECTS: creates the main Panel
     private void initMainPanel() {
         mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
         frame.setContentPane(mainPanel);
 
-        
         // creates header for GUI + centres it
         JLabel title = new JLabel("Inventory Manager", SwingConstants.CENTER);
         title.setFont(new Font("SansSerif", Font.BOLD, 22));
@@ -69,17 +66,18 @@ public class InventoryGUI {
     }
 
     // EFFECTS: creates an empty JList using the DefaultListModel to display
-    //       all products in the inventory
+    // all products in the inventory
     private void initInventoryPanel() {
         JPanel inventoryPanel = new JPanel(new BorderLayout());
         JLabel header = new JLabel("Products");
         header.setHorizontalAlignment(SwingConstants.LEFT);
         inventoryPanel.add(header, BorderLayout.NORTH);
-        // create empty list 
+        // create empty list
         productListModel = new DefaultListModel<>();
         productList = new JList<>(productListModel);
         // only allow one item to be pressed at a time
         productList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
         inventoryPanel.add(productList, BorderLayout.CENTER);
 
         // add this panel to the main panel and centre left
@@ -87,20 +85,18 @@ public class InventoryGUI {
     }
 
     // EFFECTS: creates a the panel for the buttons that adds the
-    //          buttons to the panel from left to right at the bottom of the main panel
+    // buttons to the panel from left to right at the bottom of the main panel
     private void initButtonsPanel() {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new GridLayout(1, 5, 10, 10));
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         addButton = new JButton("Add Product");
-        viewButton = new JButton("View Inventory");
         removeButton = new JButton("Remove Product");
         saveButton = new JButton("Save");
         loadButton = new JButton("Load");
 
         buttonPanel.add(addButton);
-        buttonPanel.add(viewButton);
         buttonPanel.add(removeButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
@@ -108,27 +104,47 @@ public class InventoryGUI {
         // put buttons in the bottom panel of the main panel
         mainPanel.add(buttonPanel, BorderLayout.SOUTH);
         addButton.addActionListener(buttonHandler);
+        removeButton.addActionListener(buttonHandler);
+
     }
 
-        // EFFECTS: asks the user for a name and amount to creates a Product that gets added to the inventory
+    // EFFECTS: asks the user for a name and amount to creates a Product that gets
+    // added to the inventory
     private void handleAddProduct() {
-        // create popups for the user to enter their value 
+        // create popups for the user to enter their value
         String name = JOptionPane.showInputDialog(frame, "Product name:");
         String amount = JOptionPane.showInputDialog(frame, "Stock amount:");
         int stock = Integer.parseInt(amount);
-        inventory.addProduct(name, stock);
-        productListModel.addElement(name + " : " + stock);
+        Product p = new Product(name, stock);
+        inventory.addProduct(p);
+        productListModel.addElement(p);
     }
-        // code referenced from AlaramSystem KeyPadUI
-        // handles button clicks for the inventory GUI
+
+        // EFFECTS; asks user for a product name and removes it from inventory and the list
+    private void handleRemoveProduct() {
+        String name = JOptionPane.showInputDialog(frame, "Name of product to remove:"); // create the popup 
+        inventory.removeProduct(name);
+        for (int i = 0; i < productListModel.getSize(); i++) {
+            Product product = productListModel.get(i);
+            String productName = product.getProductName();
+            if (productName.equals(name)) {
+                productListModel.remove(i);
+                break;
+            }
+        }
+    }
+
+    // code referenced from AlaramSystem KeyPadUI
+    // handles button clicks for the inventory GUI
     private class ButtonHandler implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            
             Object src = e.getSource(); // gets the button that was clicked
 
             if (src == addButton) {
                 handleAddProduct();
+            } else if (src == removeButton) {
+                handleRemoveProduct();
             }
         }
     }

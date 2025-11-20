@@ -26,6 +26,15 @@ public class Inventory implements Writable {
         products.add(product);
     }
 
+
+    // REQUIRES: no product with name already exists in inventory and
+    // and that amount >= 0
+    // MODIFIES: this
+    // EFFECTS: adds given product to inventory
+    public void addProduct(Product p) {
+        products.add(p);
+    }
+
     // REQUIRES: product with this name exists in inventory
     // MODIFIES: this
     // EFFECTS: removes the product with given name from inventory

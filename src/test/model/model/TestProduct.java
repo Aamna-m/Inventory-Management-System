@@ -46,4 +46,10 @@ public class TestProduct {
         assertEquals(20, json.getInt("amount"));
     }
 
+    @Test
+    void testToString() {
+        Product product = new Product("coffee bags", 20);
+        assertEquals("coffee bags : 20", product.toString());
+    }
+
 }
