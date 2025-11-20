@@ -3,17 +3,22 @@ package ui;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Inventory;
 import model.Product;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 // code referenced from example applications: AlaramSystem
 //                      youtube videos: https://www.youtube.com/watch?v=5o3fMLPY7qY 
 //                                      https://www.youtube.com/watch?v=Kmgo00avvEw
 //                      websites: https://www.geeksforgeeks.org/java/java-swing-jlist-with-examples 
 //                                https://ggi.code.blog/java-swing-tutorial-how-to-create-a-gui-application-in-java
+//                                https://docs.oracle.com/javase/tutorial/uiswing/components/
 @ExcludeFromJacocoGeneratedReport
 public class InventoryGUI {
     private JFrame frame;
@@ -30,6 +35,10 @@ public class InventoryGUI {
     private Inventory inventory;
     private ButtonHandler buttonHandler;
 
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private static final String JSON_STORE = "./data/inventory.json";
+
     // EFFECTS: constructs and initializes the main window for the inventory GUI.
     // creates the application frame, main panel, and bottom button panel.
     public InventoryGUI() {
@@ -41,6 +50,9 @@ public class InventoryGUI {
         initInventoryPanel();
         initButtonsPanel();
         frame.setVisible(true);
+
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
 
     // EFFECTS: creates the main frame and sets the
@@ -105,6 +117,8 @@ public class InventoryGUI {
         mainPanel.add(buttonPanel, BorderLayout.SOUTH);
         addButton.addActionListener(buttonHandler);
         removeButton.addActionListener(buttonHandler);
+        saveButton.addActionListener(buttonHandler);
+        loadButton.addActionListener(buttonHandler);
 
     }
 
@@ -120,7 +134,7 @@ public class InventoryGUI {
         productListModel.addElement(p);
     }
 
-        // EFFECTS; asks user for a product name and removes it from inventory and the list
+    // EFFECTS; asks user for a product name and removes it from inventory and the list
     private void handleRemoveProduct() {
         String name = JOptionPane.showInputDialog(frame, "Name of product to remove:"); // create the popup 
         inventory.removeProduct(name);
@@ -131,6 +145,34 @@ public class InventoryGUI {
                 productListModel.remove(i);
                 break;
             }
+        }
+    }
+
+    // REQUIRES: inventory not null
+    // MODIFIES: this
+    // EFFECTS: saves inventory and shows a message when done or if an error occurs
+    private void handleSaveInventory() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(inventory);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(frame, "Inventory Saved!");
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(frame, "Unable to save to file");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads inventory from file  and updates the product list on screen
+    private void handleLoadInventory() {
+        try {
+            inventory = jsonReader.read();
+            for (Product p : inventory.getProducts()) {
+                productListModel.addElement(p);
+            }
+            JOptionPane.showMessageDialog(frame, "Inventory Loaded!");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(frame, "Unable to load from file");
         }
     }
 
@@ -145,6 +187,10 @@ public class InventoryGUI {
                 handleAddProduct();
             } else if (src == removeButton) {
                 handleRemoveProduct();
+            } else if (src == saveButton) {
+                handleSaveInventory();
+            } else if (src == loadButton) {
+                handleLoadInventory();
             }
         }
     }
