@@ -133,6 +133,7 @@ public class InventoryGUI {
         JOptionPane.showMessageDialog(frame, label, "Product Added", JOptionPane.PLAIN_MESSAGE);
     }
 
+    // MODIFIES: this, inventory
     // EFFECTS: asks the user for a name and amount to creates a Product that gets
     // added to the inventory
     private void handleAddProduct() {
@@ -145,7 +146,8 @@ public class InventoryGUI {
         productListModel.addElement(p);
         addImage();
     }
-
+    // REQUIRES: inventory != null
+    // MODIFIES: this, inventory
     // EFFECTS; asks user for a product name and removes it from inventory and the list
     private void handleRemoveProduct() {
         String name = JOptionPane.showInputDialog(frame, "Name of product to remove:"); // create the popup 
@@ -192,6 +194,7 @@ public class InventoryGUI {
     // handles button clicks for the inventory GUI
     private class ButtonHandler implements ActionListener {
         @Override
+        // EFFECTS: checks which button is clicked 
         public void actionPerformed(ActionEvent e) {
             Object src = e.getSource(); // gets the button that was clicked
 

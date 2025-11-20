@@ -17,3 +17,11 @@ The application will be particularly useful for small business owners, retail ma
 * As a user, I want to be able to view summary statistics such as total number of products and total items in inventory
 * As a user, I want to be able to save my inventory to file (if I so choose)
 * As a user, I want to be able to load my inventory from file (if I so choose)
+
+# Instructions for End User
+- You can view the panel that displays the Products that have already been added to the Inventory by looking at the left side of the main window. Every product added or loaded will appear here
+- You can generate the first required action related to the user story “adding multiple Products to an Inventory” by clicking the “Add Product” button at the bottom of the window. A popup will ask you for a product name and stock amount
+- You can generate the second required action related to the user story "Removing Products from an Inventory” by clicking the “Remove Product” button at the bottom of the window. A popup will ask you which product to remove, and the item will disappear from both the Inventory and the list
+- You can locate my visual component by adding a product. After you enter the product information, a popup window will appear showing an image of a check mark to confirm that the product was added.
+- You can save the state of my application by clicking the “Save” button at the bottom of the window
+- You can reload the state of my application by clicking the “Load” button at the bottom of the window
