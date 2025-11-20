@@ -146,6 +146,7 @@ public class InventoryGUI {
         productListModel.addElement(p);
         addImage();
     }
+    
     // REQUIRES: inventory != null
     // MODIFIES: this, inventory
     // EFFECTS; asks user for a product name and removes it from inventory and the list
