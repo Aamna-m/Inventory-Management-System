@@ -19,6 +19,7 @@ import java.io.IOException;
 //                      websites: https://www.geeksforgeeks.org/java/java-swing-jlist-with-examples 
 //                                https://ggi.code.blog/java-swing-tutorial-how-to-create-a-gui-application-in-java
 //                                https://docs.oracle.com/javase/tutorial/uiswing/components/
+//                                https://www.youtube.com/watch?v=ntirmRhy6FwV
 @ExcludeFromJacocoGeneratedReport
 public class InventoryGUI {
     private JFrame frame;
@@ -122,6 +123,16 @@ public class InventoryGUI {
 
     }
 
+    // REQUIRES: ./data/image.png exists
+    // MODIFIES: this
+    // EFFECTS: shows image to confirm that a product was added
+    // referenced from https://mkyong.com/swing/java-swing-how-to-make-a-simple-dialog/
+    private void addImage() {
+        ImageIcon icon = new ImageIcon("./data/image.png");
+        JLabel label = new JLabel(icon);
+        JOptionPane.showMessageDialog(frame, label, "Product Added", JOptionPane.PLAIN_MESSAGE);
+    }
+
     // EFFECTS: asks the user for a name and amount to creates a Product that gets
     // added to the inventory
     private void handleAddProduct() {
@@ -132,6 +143,7 @@ public class InventoryGUI {
         Product p = new Product(name, stock);
         inventory.addProduct(p);
         productListModel.addElement(p);
+        addImage();
     }
 
     // EFFECTS; asks user for a product name and removes it from inventory and the list
