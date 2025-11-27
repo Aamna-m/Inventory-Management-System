@@ -69,16 +69,17 @@ public class InventoryGUI {
         frame.setSize(700, 400);
         frame.setLocationRelativeTo(null); // centres window on screen
         // creates new WindowAdapter and overrides to only deal with when window closess
-        WindowAdapter wA = new WindowAdapter() { 
+        WindowAdapter windowAdapter = new WindowAdapter() { 
             @Override
             public void windowClosing(WindowEvent e) {
                 printLog(EventLog.getInstance());
             }
         };
         // attatches frame to window listener
-        frame.addWindowListener(wA);
+        frame.addWindowListener(windowAdapter);
         
     }
+    
     // EFFECTS: prints all events in the given event log to the console
     private void printLog(EventLog el) {
         for (Event next : el) {
