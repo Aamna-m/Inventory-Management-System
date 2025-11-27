@@ -1,6 +1,7 @@
 package ui;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.EventLog;
 import model.Inventory;
 import model.Product;
 import persistence.JsonReader;
@@ -12,6 +13,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import model.Event;
 
 // code referenced from example applications: AlaramSystem
 //                      youtube videos: https://www.youtube.com/watch?v=5o3fMLPY7qY 
@@ -64,6 +68,22 @@ public class InventoryGUI {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // what happens when close button is pressed
         frame.setSize(700, 400);
         frame.setLocationRelativeTo(null); // centres window on screen
+        // creates new WindowAdapter and overrides to only deal with when window closess
+        WindowAdapter wA = new WindowAdapter() { 
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printLog(EventLog.getInstance());
+            }
+        };
+        // attatches frame to window listener
+        frame.addWindowListener(wA);
+        
+    }
+    // EFFECTS: prints all events in the given event log to the console
+    private void printLog(EventLog el) {
+        for (Event next : el) {
+            System.out.println(next.toString());
+        }
     }
 
     // EFFECTS: creates the main Panel

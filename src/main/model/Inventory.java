@@ -30,16 +30,20 @@ public class Inventory implements Writable {
     // REQUIRES: no product with name already exists in inventory and
     // and that amount >= 0
     // MODIFIES: this
-    // EFFECTS: adds given product to inventory
+    // EFFECTS: adds given product to inventory and logs it in console
     public void addProduct(Product p) {
         products.add(p);
+        Event event = new Event("Added product: " + p.getProductName() + " with stock " + p.getProductAmount());
+        EventLog.getInstance().logEvent(event);
     }
 
     // REQUIRES: product with this name exists in inventory
     // MODIFIES: this
-    // EFFECTS: removes the product with given name from inventory
+    // EFFECTS: removes the product with given name from inventory and logs it in console 
     public void removeProduct(String name) {
         products.remove(findProduct(name));
+        Event event = new Event("Removed product: " + name + " from inventory");
+        EventLog.getInstance().logEvent(event);     
     }
 
     // EFFECTS: returns a list of strings of all the products and their quanities

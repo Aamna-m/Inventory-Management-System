@@ -25,3 +25,10 @@ The application will be particularly useful for small business owners, retail ma
 - You can locate my visual component by adding a product. After you enter the product information, a popup window will appear showing an image of a check mark to confirm that the product was added.
 - You can save the state of my application by clicking the “Save” button at the bottom of the window
 - You can reload the state of my application by clicking the “Load” button at the bottom of the window
+
+## Phase 4: Task 2
+
+If Products are removed or added, the following is printed to the console after the window of the GUI is closed, to show which events were performed:
+
+- If a product is removed -> Removed product: [nameOfProuct] from inventory"
+- If a product is added -> "Added product: [nameOfProuct] with stock [amountOfProduct]"
