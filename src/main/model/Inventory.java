@@ -118,4 +118,17 @@ public class Inventory implements Writable {
         return jsonArray;
     }
 
+    // EFFECTS: logs that the inventory was saved
+    public void logSaved() {
+        Event event = new Event("Saved inventory to file");
+        EventLog.getInstance().logEvent(event);
+    }
+
+    // EFFECTS: logs that the inventory was loaded
+    public void logLoaded() {
+        Event event = new Event("Loaded inventory from file");
+        EventLog.getInstance().logEvent(event);
+    }
+
+
 }

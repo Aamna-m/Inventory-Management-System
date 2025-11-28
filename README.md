@@ -32,3 +32,8 @@ If Products are removed or added, the following is printed to the console after 
 
 - If a product is removed -> Removed product: [nameOfProuct] from inventory"
 - If a product is added -> "Added product: [nameOfProuct] with stock [amountOfProduct]"
+- If Inventory is loaded -> "Loaded inventory from file"
+- If Inventory is Saved -> "Saved inventory to file"
+
+##  Phase 4: Task 3
+If I had more time, I would introduce another class to reduce the coupling of the InventoryGUI with the Inventory, JsonReader, and JsonWriter classes. The GUI is responsible for both handling user interactions and directly managing loading and saving functionality. I would refactor the structure to separate these responsibilities by introducing a class like InventoryController for example between the GUI and the model. The controller would have all model updates and code pertaining to it and that would leave InventoryGUI responsible only for UI presentation.

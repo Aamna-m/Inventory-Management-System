@@ -192,6 +192,7 @@ public class InventoryGUI {
             jsonWriter.open();
             jsonWriter.write(inventory);
             jsonWriter.close();
+            inventory.logSaved();
             JOptionPane.showMessageDialog(frame, "Inventory Saved!");
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(frame, "Unable to save to file");
@@ -203,6 +204,7 @@ public class InventoryGUI {
     private void handleLoadInventory() {
         try {
             inventory = jsonReader.read();
+            inventory.logLoaded();
             for (Product p : inventory.getProducts()) {
                 productListModel.addElement(p);
             }

@@ -6,5 +6,9 @@
     {
         "amount": 4,
         "name": "knives"
+    },
+    {
+        "amount": 3,
+        "name": "napkins"
     }
 ]}
